@@ -34,11 +34,13 @@ If there is a newer version, update it:
 $ npm update @ham2k/lib-country-files @ham2k/lib-dxcc-data
 ```
 
-4. [Sync the offline maps](README.md#sync-offline-maps). Note the date you use, as every desktop build needs the same one.
+4. [Sync the offline maps](https://github.com/mikechambers/qsa-dashboard-js#sync-offline-maps), using the date of a recent build from the [Protomaps builds page](https://maps.protomaps.com/builds/). The date is the file name, so for `20261216.pmtiles` it is `20261216`.
 
 ```
 $ npm run fetch-map -- YYYYMMDD
 ```
+
+Note the date, as every desktop build needs the same one. Most map builds are deleted after about a week, so finish the desktop builds before then.
 
 5. Run the tests and the web build:
 
