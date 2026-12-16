@@ -1,0 +1,111 @@
+# Release
+
+The version is set in one place, `version` in `package.json`. The desktop app reads it from there (`tauri.conf.json` points to `package.json`), so don't set it anywhere else. The `version` in `src-tauri/Cargo.toml` is a placeholder that Cargo requires, and isn't used.
+
+## Prepare
+
+1. Commit or stash any changes, then make sure you are on an up to date `main`:
+
+```
+$ git checkout main
+$ git pull
+$ npm ci
+```
+
+2. Check the dependencies for security issues:
+
+```
+$ npm audit
+```
+
+If it finds any, fix the ones that can be fixed without breaking changes:
+
+```
+$ npm audit fix
+```
+
+3. Check for newer callsign country data. This prints nothing if it is up to date:
+
+```
+$ npm outdated @ham2k/lib-country-files @ham2k/lib-dxcc-data
+```
+
+If there is a newer version, update it:
+
+```
+$ npm update @ham2k/lib-country-files @ham2k/lib-dxcc-data
+```
+
+4. [Sync the offline maps](README.md#sync-offline-maps). Note the date you use, as every desktop build needs the same one.
+
+```
+$ npm run fetch-map -- YYYYMMDD
+```
+
+5. Run the tests and the web build:
+
+```
+$ npm test -- --run
+$ npm run build
+$ cargo test --manifest-path src-tauri/Cargo.toml
+```
+
+6. If `package.json` or `package-lock.json` changed, commit them.
+
+## Tag
+
+7. Set the new version:
+
+```
+$ npm version 0.86.0
+```
+
+This updates `package.json` and `package-lock.json`, then makes a commit and a `v0.86.0` git tag. It stops if there are uncommitted changes.
+
+8. Push the commit and the tag:
+
+```
+$ git push --follow-tags
+```
+
+## Desktop
+
+9. Build the app on Mac, Windows and Linux. On each one, use a git clone (not the zip file), the new tag and the map date from step 4:
+
+```
+$ git fetch --tags
+$ git checkout v0.86.0
+$ npm ci
+$ npm run fetch-map -- YYYYMMDD
+$ npx tauri build
+```
+
+The installers are written to `src-tauri/target/release/bundle`.
+
+10. Install and open each one. Check that About shows the new version, spots arrive, and the map loads with **Use offline map** on and off.
+
+11. Create a [GitHub release](https://github.com/mikechambers/qsa-dashboard-js/releases/new) from the tag. Add release notes, including the offline map date, and attach the installers.
+
+## Web
+
+12. Build the site from the same tag:
+
+```
+$ git checkout v0.86.0
+$ npm ci
+$ npm run build
+```
+
+13. Upload the contents of `dist` to the web server.
+
+14. Check the live site: About shows the new version, and a direct link such as [/dashboard/W6MSH/FN31](https://w6msh.mikechambers.com/dashboard/W6MSH/FN31) loads.
+
+15. Go back to `main`:
+
+```
+$ git checkout main
+```
+
+## Offline maps (desktop app)
+
+The web version loads its map from [Maptoolkit](https://maptoolkit.org), and so does the desktop app by default. The desktop app also bundles map files from [Protomaps](https://protomaps.com), used when **Use offline map** is on in Settings > Map, so the map works without an internet connection. These files are not checked into git, so you need to sync them locally before you build the desktop app.
