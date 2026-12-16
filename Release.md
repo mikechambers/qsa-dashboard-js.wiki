@@ -1,5 +1,3 @@
-# Release
-
 The version is set in one place, `version` in `package.json`. The desktop app reads it from there (`tauri.conf.json` points to `package.json`), so don't set it anywhere else. The `version` in `src-tauri/Cargo.toml` is a placeholder that Cargo requires, and isn't used.
 
 ## Prepare
