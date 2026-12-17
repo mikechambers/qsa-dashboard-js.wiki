@@ -78,6 +78,26 @@ $ git push --follow-tags
 
 10. Build the app on Mac, Windows and Linux. On each one, use a git clone (not the zip file), the new tag and the map date from step 4:
 
+### Requirements
+
+### Linux (All Distros)
+
+- [Node.js](https://nodejs.org) 20.19+ or 22.12+, with npm
+- [Rust](https://rustup.rs) (stable)
+- [pmtiles](https://github.com/protomaps/go-pmtiles/releases), to download the offline maps, which aren't in git
+- WebKitGTK 4.1 and the system packages below
+
+### Arch / CachyOS
+
+    sudo pacman -Syu --needed webkit2gtk-4.1 base-devel curl wget file openssl appmenu-gtk-module libappindicator-gtk3 librsvg xdotool
+
+### Debian / Ubuntu
+
+    sudo apt update
+    sudo apt install libwebkit2gtk-4.1-dev build-essential curl wget file libxdo-dev libssl-dev libayatana-appindicator3-dev librsvg2-dev
+
+
+
 ```
 $ git fetch --tags
 $ git checkout v0.86.0
