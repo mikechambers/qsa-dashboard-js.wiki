@@ -80,6 +80,14 @@ $ git push --follow-tags
 
 ### Requirements
 
+### Mac (Intel and Arm)
+
+- macOS on Apple Silicon or Intel. Either one can build both versions.
+- Xcode Command Line Tools
+- Node.js 24 LTS (22.22 or newer also works)
+- Rust 1.90 or newer, installed with [rustup](https://rustup.rs), not Homebrew
+- pmtiles, to download the offline map
+
 ### Linux (All Distros)
 
 - [Node.js](https://nodejs.org) 20.19+ or 22.12+, with npm
